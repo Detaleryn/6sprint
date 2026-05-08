@@ -1,5 +1,21 @@
 package main
 
-func main() {
+import (
+	"log"
+	"os"
 
+	"github.com/Yandex-Practicum/go1fl-sprint6-final/internal/server"
+)
+
+// main создает логгер, инициализирует сервер
+// и запускает его
+func main() {
+	logger := log.New(os.Stdout, "", log.LstdFlags)
+
+	srv := server.NewServer(logger)
+
+	err := srv.Server.ListenAndServe()
+	if err != nil {
+		logger.Fatal(err)
+	}
 }
